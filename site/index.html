@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Level">
+  <meta name="description" content="Turn your phone into a spirit level. Free.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    :root { --accent: #84cc16; }
+  </style>
+  <title>Level — FreeCuzFU</title>
+</head>
+<body>
+
+  <div class="level" id="level">
+    <svg id="level-svg" viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="bodyGrad" cx="30%" cy="25%" r="95%">
+          <stop offset="0%" stop-color="#3a3a3a"/>
+          <stop offset="100%" stop-color="#141414"/>
+        </radialGradient>
+        <radialGradient id="fluidGrad" cx="50%" cy="50%" r="70%">
+          <stop offset="0%" stop-color="#1e2f10"/>
+          <stop offset="70%" stop-color="#0d1a08"/>
+          <stop offset="100%" stop-color="#050c04"/>
+        </radialGradient>
+        <radialGradient id="bubbleGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#eaffb8"/>
+          <stop offset="55%" stop-color="#a3e635"/>
+          <stop offset="100%" stop-color="#4d7c0f"/>
+        </radialGradient>
+        <radialGradient id="bubbleGradOk" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#f0ffe4"/>
+          <stop offset="55%" stop-color="#86efac"/>
+          <stop offset="100%" stop-color="#166534"/>
+        </radialGradient>
+        <linearGradient id="glassReflection" x1="15%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stop-color="white" stop-opacity="0.18"/>
+          <stop offset="30%" stop-color="white" stop-opacity="0.04"/>
+          <stop offset="100%" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <circle cx="200" cy="200" r="196" fill="url(#bodyGrad)" stroke="#050505" stroke-width="2"/>
+      <circle cx="200" cy="200" r="180" fill="none" stroke="#050505" stroke-width="6"/>
+      <circle cx="200" cy="200" r="177" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+
+      <circle cx="200" cy="200" r="172" fill="url(#fluidGrad)"/>
+
+      <circle class="target target-inner" cx="200" cy="200" r="34" fill="none" stroke="#8bc34a" stroke-width="1.6"/>
+      <circle class="target target-outer" cx="200" cy="200" r="40" fill="none" stroke="#8bc34a" stroke-width="0.8"/>
+
+      <line class="crosshair" x1="40" y1="200" x2="160" y2="200"/>
+      <line class="crosshair" x1="240" y1="200" x2="360" y2="200"/>
+      <line class="crosshair" x1="200" y1="40" x2="200" y2="160"/>
+      <line class="crosshair" x1="200" y1="240" x2="200" y2="360"/>
+
+      <g id="bubble-group">
+        <circle id="bubble" cx="200" cy="200" r="28" fill="url(#bubbleGrad)"/>
+        <ellipse cx="191" cy="187" rx="10" ry="5" fill="white" opacity="0.55"/>
+      </g>
+
+      <circle cx="200" cy="200" r="172" fill="url(#glassReflection)" pointer-events="none"/>
+    </svg>
+    <div class="readout">
+      <span class="axis">↔</span> <span id="readout-x">–</span>
+      <span class="dot">·</span>
+      <span class="axis">↕</span> <span id="readout-y">–</span>
+    </div>
+  </div>
+
+  <div class="top-bar">
+    <a href="https://freecuzfu.com" class="back-link">← FreeCuzFU</a>
+    <button type="button" id="zero-btn" class="cal-btn">Zero</button>
+    <button type="button" id="reset-btn" class="cal-btn" hidden>Reset</button>
+    <button type="button" id="install-btn" class="cal-btn" hidden>↓ Install</button>
+  </div>
+
+  <div id="perm-modal" class="modal" hidden>
+    <div class="modal-panel">
+      <h2 id="perm-title">Let it move</h2>
+      <p class="modal-hint" id="perm-msg">This level reads your phone's motion sensors. iOS asks first.</p>
+      <div class="modal-actions">
+        <button type="button" id="perm-start" class="btn-primary">Start</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
